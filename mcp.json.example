@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "knowledge-reasoning-wiki": {
+      "command": "<REPO>/.venv/bin/python",
+      "args": ["-m", "krwiki.mcp_server"],
+      "cwd": "<REPO>"
+    }
+  }
+}

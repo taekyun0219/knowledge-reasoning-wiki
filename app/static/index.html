@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Knowledge Reasoning Wiki</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <header class="brand">
+        <div>
+          <h1>LLM Wiki</h1>
+          <p><span id="page-count">0 pages</span> · <span id="validation" class="ok">validate</span></p>
+        </div>
+        <span class="agent-dot" title="Wiki Agent"></span>
+      </header>
+
+      <div class="search-wrap">
+        <input id="search-input" type="search" placeholder="검색 (제목/태그/내용)…" autocomplete="off">
+        <kbd>⌘K</kbd>
+      </div>
+
+      <div class="filter-row">
+        <button class="chip active" data-filter="all">전체</button>
+        <button class="chip" data-filter="concept">개념</button>
+        <button class="chip" data-filter="paper">논문</button>
+      </div>
+
+      <nav id="page-list" class="page-list" aria-label="Wiki pages" tabindex="0"></nav>
+
+      <footer class="sidebar-footer">
+        <span>2022–2026 public · 10 venues</span>
+        <button id="graph-button" class="text-button">관계 그래프</button>
+      </footer>
+    </aside>
+
+    <main class="content-pane" aria-label="Wiki document" tabindex="0">
+      <header class="content-header">
+        <div class="meta-line">
+          <span id="page-type" class="badge">index</span>
+          <span id="page-status" class="badge muted">reviewed</span>
+          <span id="page-updated">updated</span>
+        </div>
+        <h2 id="page-title">Knowledge-Enhanced LLM Reasoning Wiki</h2>
+      </header>
+
+      <article id="page-content" class="markdown"></article>
+
+      <section id="graph-view" class="graph-view hidden">
+        <div class="graph-toolbar">
+          <div>
+            <h3>Wiki Relationship Graph</h3>
+            <p>개념과 논문 사이의 related 링크를 시각화합니다.</p>
+          </div>
+          <div class="legend">
+            <span><i class="dot concept"></i>개념</span>
+            <span><i class="dot paper"></i>논문</span>
+            <span><i class="dot index"></i>인덱스</span>
+          </div>
+        </div>
+        <svg id="graph-svg" viewBox="0 0 1000 720" role="img" aria-label="Wiki relationship graph"></svg>
+      </section>
+    </main>
+
+    <aside class="agent-pane">
+      <header class="agent-header">
+        <div>
+          <h2>Wiki Agent</h2>
+          <p id="agent-mode">local-grounded</p>
+        </div>
+        <button id="clear-chat" class="text-button">대화 초기화</button>
+      </header>
+
+      <div class="agent-contract">
+        <strong>Agent Contract</strong>
+        <span>Wiki 검색 → 근거 조회 → 답변 → 출처 표시</span>
+      </div>
+
+      <div id="chat-log" class="chat-log" aria-label="Wiki Agent conversation" tabindex="0">
+        <div class="message assistant">
+          <div class="avatar">W</div>
+          <div class="bubble">
+            이 Wiki의 논문과 개념을 먼저 검색한 뒤 답변합니다. API 키가 없어도
+            local-grounded 모드로 근거 페이지를 보여줍니다.
+          </div>
+        </div>
+        <div class="suggestions">
+          <button>Knowledge Graph가 LLM 추론을 어떻게 개선해?</button>
+          <button>GraphRAG와 일반 RAG의 차이는?</button>
+          <button>2025년 KGQA 연구 흐름을 알려줘</button>
+        </div>
+      </div>
+
+      <form id="ask-form" class="ask-form">
+        <textarea id="question-input" rows="2" placeholder="Wiki에 질문하세요…"></textarea>
+        <button type="submit" aria-label="질문 전송">전송</button>
+      </form>
+    </aside>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

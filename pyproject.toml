@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knowledge-reasoning-wiki"
+version = "0.1.0"
+description = "A cloneable LLM-maintained wiki for knowledge-enhanced language model reasoning"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+agent = ["openai>=1.0"]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=8.0"]
+all = ["openai>=1.0", "mcp>=1.2", "pytest>=8.0"]
+
+[project.scripts]
+krwiki = "krwiki.cli:main"
+krwiki-mcp = "krwiki.mcp_server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+

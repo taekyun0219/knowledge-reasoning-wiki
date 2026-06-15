@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Knowledge Reasoning Wiki Page",
+  "type": "object",
+  "required": ["id", "title", "type", "status", "tags", "sources", "related", "updated_at"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^(paper|concept|index)-[a-z0-9-]+$"},
+    "title": {"type": "string", "minLength": 1},
+    "type": {"enum": ["index", "concept", "method", "paper"]},
+    "status": {"enum": ["draft", "needs-review", "reviewed", "deprecated"]},
+    "tags": {"type": "array", "items": {"type": "string"}},
+    "sources": {"type": "array", "items": {"type": "string"}},
+    "related": {"type": "array", "items": {"type": "string"}},
+    "updated_at": {"type": "string"},
+    "year": {"type": "integer", "minimum": 2022, "maximum": 2026},
+    "venue": {"type": "string"},
+    "tier": {"enum": ["core", "adjacent", "background"]},
+    "track": {"type": "string"},
+    "presentation_type": {"enum": ["poster", "spotlight", "highlight", "oral", "not-specified"]},
+    "presentation_source_url": {"type": "string", "format": "uri"},
+    "official_url": {"type": "string", "format": "uri"}
+  }
+}
